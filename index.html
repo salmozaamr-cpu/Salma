@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bohemian Virtual Room with A-Frame</title>
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+  <style>
+    #controls {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      color: #333;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    #controls button {
+      margin: 4px 2px 0 0;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      background: #A4593D;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #controls button.alt {
+      background: #7E8F5A;
+    }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <strong>Controls</strong><br>
+    &larr; / &rarr; : Move the chair<br>
+    C : Change wall color<br>
+    R : Reset room<br>
+    <button id="btnLeft">Far left</button>
+    <button id="btnRight">Far right</button>
+    <button id="btnColor" class="alt">Wall color</button>
+    <button id="btnReset" class="alt">Reset</button>
+  </div>
+
+  <a-scene background="color: #F5EBDD">
+    <!-- Lighting -->
+    <a-light type="ambient" color="#FFF8F0" intensity="0.75"></a-light>
+    <a-light type="directional" color="#FFE7C2" intensity="0.6" position="-1 3 2"></a-light>
+
+    <!-- Floor (warm wood tone) -->
+    <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#B98B5E"></a-box>
+
+    <!-- Walls (class "wall" so the color button can recolor them) -->
+    <a-box class="wall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#E9D8C0"></a-box>
+    <a-box class="wall" position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#E9D8C0"></a-box>
+    <a-box class="wall" position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#E9D8C0"></a-box>
+
+    <!-- BACK WALL DECOR -->
+    <!-- Macrame wall hanging -->
+    <a-plane position="-0.8 1.8 -3.92" width="1.4" height="1.2" color="#EADBC3"></a-plane>
+    <a-cylinder position="-1.3 2.5 -3.9" radius="0.01" height="0.6" color="#8A6E55"></a-cylinder>
+    <a-cylinder position="-0.8 2.5 -3.9" radius="0.01" height="0.6" color="#8A6E55"></a-cylinder>
+    <a-cylinder position="-0.3 2.5 -3.9" radius="0.01" height="0.6" color="#8A6E55"></a-cylinder>
+    <a-torus position="-0.8 2.2 -3.9" radius="0.3" radius-tubular="0.02" color="#8A5A3C"></a-torus>
+    <a-cylinder position="-1.05 1.1 -3.88" radius="0.02" height="0.35" color="#D8C2A8"></a-cylinder>
+    <a-cylinder position="-0.8 1.1 -3.88" radius="0.02" height="0.35" color="#D8C2A8"></a-cylinder>
+    <a-cylinder position="-0.55 1.1 -3.88" radius="0.02" height="0.35" color="#D8C2A8"></a-cylinder>
+
+    <!-- Sunburst art on back wall -->
+    <a-box position="1.2 1.8 -3.9" width="1.2" height="0.9" depth="0.05" color="#8A5A3C"></a-box>
+    <a-plane position="1.2 1.8 -3.87" width="1" height="0.7" color="#F3E6D3"></a-plane>
+    <a-circle position="1.2 1.8 -3.86" radius="0.25" color="#D9822B"></a-circle>
+    <a-cylinder position="1.2 1.8 -3.85" radius="0.02" height="0.9" rotation="0 0 90" color="#E09F6B"></a-cylinder>
+
+    <!-- LEFT WALL DECOR -->
+    <!-- Terracotta arch -->
+    <a-plane position="-2.44 1.2 -2.2" rotation="0 90 0" width="1.2" height="1.8" color="#C98F6B"></a-plane>
+    <a-circle position="-2.44 2.1 -2.2" rotation="0 90 0" radius="0.6" color="#C98F6B"></a-circle>
+    <a-plane position="-2.43 1.2 -2.2" rotation="0 90 0" width="0.8" height="1.4" color="#E9D8C0"></a-plane>
+    <a-circle position="-2.43 1.9 -2.2" rotation="0 90 0" radius="0.4" color="#E9D8C0"></a-circle>
+
+    <!-- RIGHT WALL DECOR -->
+    <!-- Hanging plant -->
+    <a-cylinder position="2.2 2.6 -2.5" radius="0.005" height="0.8" color="#4A3B2F"></a-cylinder>
+    <a-cylinder position="2.2 2.0 -2.5" radius="0.15" height="0.2" color="#C98F6B"></a-cylinder>
+    <a-sphere position="2.2 1.6 -2.5" radius="0.3" color="#6B8E5A"></a-sphere>
+    <a-sphere position="2.05 1.35 -2.5" radius="0.15" color="#7FA06C"></a-sphere>
+    <a-sphere position="2.35 1.35 -2.5" radius="0.15" color="#7FA06C"></a-sphere>
+
+    <!-- Rattan-style stripe panel -->
+    <a-plane position="2.44 1.5 -3.2" rotation="0 -90 0" width="0.6" height="1.6" color="#D9B99B"></a-plane>
+    <a-plane position="2.43 1.5 -3.2" rotation="0 -90 0" width="0.12" height="1.6" color="#B7C9B5"></a-plane>
+
+    <!-- CORNER PLANT: pampas grass in a pot -->
+    <a-cylinder position="-2.0 0.3 -3.4" radius="0.25" height="0.6" color="#E8D5B5"></a-cylinder>
+    <a-cylinder position="-2.1 1.1 -3.4" radius="0.02" height="1.2" rotation="0 0 10" color="#D8C7A8"></a-cylinder>
+    <a-cylinder position="-2.0 1.2 -3.4" radius="0.02" height="1.4" color="#D8C7A8"></a-cylinder>
+    <a-cylinder position="-1.9 1.1 -3.4" radius="0.02" height="1.2" rotation="0 0 -10" color="#D8C7A8"></a-cylinder>
+    <a-sphere position="-2.15 1.75 -3.4" radius="0.12" color="#F3EBDD"></a-sphere>
+    <a-sphere position="-2.0 1.9 -3.4" radius="0.14" color="#F3EBDD"></a-sphere>
+    <a-sphere position="-1.85 1.7 -3.4" radius="0.12" color="#F3EBDD"></a-sphere>
+
+    <!-- Pouf with stripe -->
+    <a-cylinder position="1.6 0.2 -1.0" radius="0.35" height="0.4" color="#C8893A"></a-cylinder>
+    <a-torus position="1.6 0.4 -1.0" rotation="90 0 0" radius="0.35" radius-tubular="0.02" color="#E9D8C0"></a-torus>
+
+    <!-- Rattan pendant lamp -->
+    <a-cylinder position="0 2.6 -2" radius="0.01" height="0.8" color="#4A3B2F"></a-cylinder>
+    <a-sphere position="0 2.15 -2" radius="0.25" color="#C9A272" material="wireframe: true"></a-sphere>
+
+    <!-- Chair group: the rug is a child, so it moves with the chair -->
+    <a-entity id="chair" position="0 0 -2">
+      <!-- Round bohemian rug -->
+      <a-cylinder position="0 0.01 0" radius="1.1" height="0.02" color="#A4593D"></a-cylinder>
+      <a-cylinder position="0 0.025 0" radius="0.8" height="0.02" color="#E9D8C0"></a-cylinder>
+      <a-cylinder position="0 0.035 0" radius="0.5" height="0.02" color="#7E8F5A"></a-cylinder>
+
+      <!-- Chair (light honey wood) -->
+      <a-box position="0 0.5 0" width="1" height="0.1" depth="1" color="#E0B07A"></a-box>
+      <a-box position="0 1 -0.45" width="1" height="1" depth="0.1" color="#E0B07A"></a-box>
+      <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C48E5A"></a-box>
+      <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C48E5A"></a-box>
+      <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C48E5A"></a-box>
+      <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C48E5A"></a-box>
+    </a-entity>
+
+    <a-camera position="0 1.6 0" look-controls wasd-controls="acceleration: 18"></a-camera>
+  </a-scene>
+
+  <script>
+    const WALL_COLORS = ["#E9D8C0", "#D9B99B", "#B7C9B5", "#C9A58F"];
+    const STEP = 0.5;     // distance per key press / click
+    const MIN_X = -1.3;   // far left (rug stays inside the walls)
+    const MAX_X = 1.3;    // far right
+
+    let chairX = 0;
+    let wallIndex = 0;
+
+    const chair = document.querySelector("#chair");
+    const walls = document.querySelectorAll(".wall");
+
+    function setChair(x) {
+      chairX = Math.min(MAX_X, Math.max(MIN_X, x));
+      chair.setAttribute("position", `${chairX} 0 -2`);
+    }
+
+    function setWalls(index) {
+      wallIndex = (index + WALL_COLORS.length) % WALL_COLORS.length;
+      walls.forEach(wall => wall.setAttribute("color", WALL_COLORS[wallIndex]));
+    }
+
+    function resetRoom() {
+      setChair(0);
+      setWalls(0);
+    }
+
+    // Keyboard
+    window.addEventListener("keydown", (e) => {
+      switch (e.key) {
+        case "ArrowLeft":
+          e.preventDefault();
+          setChair(chairX - STEP);
+          break;
+        case "ArrowRight":
+          e.preventDefault();
+          setChair(chairX + STEP);
+          break;
+        case "c":
+        case "C":
+          setWalls(wallIndex + 1);
+          break;
+        case "r":
+        case "R":
+          resetRoom();
+          break;
+      }
+    });
+
+    // Buttons
+    document.getElementById("btnLeft").addEventListener("click", () => setChair(MIN_X));
+    document.getElementById("btnRight").addEventListener("click", () => setChair(MAX_X));
+    document.getElementById("btnColor").addEventListener("click", () => setWalls(wallIndex + 1));
+    document.getElementById("btnReset").addEventListener("click", resetRoom);
+  </script>
+</body>
+</html>
